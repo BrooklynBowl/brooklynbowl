@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooklyn Bowl — сайты городов</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0; background:#0B0B0C; color:#fff; font-family:'Proxima Nova',Montserrat,-apple-system,sans-serif; padding:40px 28px 60px;}
+  h1{font-size:34px; font-weight:800; letter-spacing:-0.01em; margin:0 0 8px;}
+  p.sub{color:#9C9A95; margin:0 0 32px; font-size:15px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:18px; max-width:1400px;}
+  .card{border:1px solid rgba(255,255,255,0.08); background:#0F0F11; border-radius:20px; padding:24px;}
+  .card h2{margin:0 0 4px; font-size:21px; font-weight:800;}
+  .card .pts{font-size:13px; color:#9C9A95; margin-bottom:14px;}
+  .links{display:flex; flex-wrap:wrap; gap:8px;}
+  .links a{font-size:13px; text-decoration:none; color:#EDEBE6; background:#1C1C1F; border:1px solid rgba(255,255,255,0.1); padding:7px 12px; border-radius:300px;}
+  .links a:hover{border-color:#E42725; color:#fff;}
+  .links a.main{background:#E42725; border-color:#E42725; font-weight:700;}
+</style>
+</head>
+<body>
+<h1>Brooklyn Bowl — сайты городов</h1>
+<p class="sub">Все страницы адаптивные: один файл работает и на компьютере, и на телефоне.</p>
+<div class="grid" id="grid"></div>
+<script>
+const PAGES = [
+  ['index.html','Главная','main'],['bowling.html','Боулинг'],['kitchen.html','Кухня'],['afisha.html','Афиша'],
+  ['contacts.html','Контакты'],['about.html','О нас'],['promo.html','Акции'],['loyalty.html','Карта гостя'],
+  ['lane.html','Поиграть'],['friends.html','С друзьями'],['family.html','Семьёй'],
+  ['dr.html','ДР взрослый'],['dr-kids.html','ДР детский'],['corporate.html','Корпоратив'],['graduation.html','Выпускной']
+];
+const CITIES = [
+  {dir:'', name:'Тюмень', pts:'3 точки', special:[['Brooklyn Bowl - Главный.html','Главная','main'],['Brooklyn Bowl - Боулинг.html','Боулинг'],['Brooklyn Bowl - Кухня.html','Кухня'],['Brooklyn Bowl - Афиша.html','Афиша']], filials:[['filial-sitimoll.html','СитиМолл'],['filial-ostrov.html','Остров'],['filial-kolumb.html','Колумб']]},
+  {dir:'izhevsk', name:'Ижевск', pts:'2 точки', filials:[['filial-petrovsky.html','Петровский'],['filial-matrix.html','Матрица']]},
+  {dir:'samara', name:'Самара', pts:'2 точки', filials:[['filial-gudok.html','Гудок'],['filial-letout.html','Letout']]},
+  {dir:'msk', name:'Москва', pts:'2 точки', filials:[['filial-kit.html','Красный Кит'],['filial-siyanie.html','Северное Сияние']]},
+  {dir:'spb', name:'Санкт-Петербург', pts:'1 точка', filials:[['filial-iyun.html','Июнь']]},
+  {dir:'surgut', name:'Сургут', pts:'1 точка', filials:[['filial-aura.html','Аура']]},
+  {dir:'nv', name:'Нижневартовск', pts:'1 точка', filials:[['filial-yugra.html','Югра Молл']]}
+];
+document.getElementById('grid').innerHTML = CITIES.map(c => {
+  const base = c.dir ? c.dir + '/' : '';
+  const list = (c.special ? c.special.concat(PAGES.slice(4)) : PAGES).concat(c.filials || []);
+  const links = list.map(p => '<a class="' + (p[2]||'') + '" href="' + base + encodeURI(p[0]) + '">' + p[1] + '</a>').join('');
+  return '<div class="card"><h2>' + c.name + '</h2><div class="pts">' + c.pts + '</div><div class="links">' + links + '</div></div>';
+}).join('');
+</script>
+</body>
+</html>
