@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; background:#0B0B0C; }
+  *{ box-sizing:border-box; } button,input,select,textarea{font-family:inherit;}
+  html,body{ margin:0; padding:0; font-family:'Proxima Nova','Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#0B0B0C; }
   @keyframes bbScrollDot{ 0%{ transform:translateY(0); opacity:1 } 70%{ opacity:1 } 100%{ transform:translateY(11px); opacity:0 } }
   @property --bbAngle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   @keyframes bbBorderGlow{ to{ --bbAngle: 360deg; } }
@@ -30,6 +30,13 @@
   /* ===================== MOBILE (≤768px) ===================== */
   [data-m="burger"]{ display:none; }
   #bbmenu:checked ~ [data-m="mobile-menu"]{ display:flex !important; }
+  @media (max-width:768px){
+    /* единая мобильная типографика */
+    body h1:not(#_){ font-size:24px !important; line-height:1.2 !important; }
+    body h2:not(#_){ font-size:20px !important; line-height:1.25 !important; }
+    body h3:not(#_){ font-size:16px !important; line-height:1.3 !important; }
+    body p:not(#_){ font-size:14px !important; line-height:1.5 !important; }
+  }
   @media (max-width:1080px){
     header[data-comment-anchor="header"]{ gap:0 !important; height:58px !important; padding:0 16px !important; }
     [data-m="nav"], [data-m="hdr-right"]{ display:none !important; }
@@ -119,7 +126,7 @@
     <a href="index.html" style="display:flex; align-items:center; text-decoration:none; flex-shrink:0;">
       <img src="../uploads/Vector.svg" alt="Brooklyn Bowl" style="height:24px; width:auto; display:block; filter:brightness(0) invert(1);">
     </a>
-    <div data-m="m-city" style="margin-left:auto; display:none; position:relative;"><button onClick="{{ toggleCity }}" style="display:flex; align-items:center; gap:6px; background:none; border:none; cursor:pointer; padding:6px 2px; font-family:inherit;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.2 4.5 8 4.5 8s4.5-4.8 4.5-8c0-2.5-2-4.5-4.5-4.5Z" stroke="#E42725" stroke-width="1.4"></path><circle cx="8" cy="6" r="1.6" stroke="#E42725" stroke-width="1.4"></circle></svg><span style="color:#fff; font-size:15px; font-weight:600;">Сургут</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 4.5 6 7.5 9 4.5" stroke="#8E8C87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><sc-if value="{{ cityOpen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; top:calc(100% + 12px); right:0; z-index:60; min-width:232px; background:#141417; border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:10px; box-shadow:0 24px 50px rgba(0,0,0,0.55); display:flex; flex-direction:column;"><a href="../index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Тюмень</a><a href="../izhevsk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Ижевск</a><a href="../samara/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Самара</a><a href="../msk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Москва</a><a href="../spb/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Санкт-Петербург</a><span style="padding:12px 16px; border-radius:12px; font-size:16px; font-weight:700; color:#E42725;">Сургут</span><a href="../nv/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Нижневартовск</a></div></sc-if></div>
+    <div data-m="m-city" style="margin-left:auto; display:none; position:relative;"><button onClick="{{ toggleCity }}" style="display:flex; align-items:center; gap:6px; background:none; border:none; cursor:pointer; padding:6px 2px; font-family:inherit;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.2 4.5 8 4.5 8s4.5-4.8 4.5-8c0-2.5-2-4.5-4.5-4.5Z" stroke="#E42725" stroke-width="1.4"></path><circle cx="8" cy="6" r="1.6" stroke="#E42725" stroke-width="1.4"></circle></svg><span style="color:#fff; font-size:15px; font-weight:600;">Сургут</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 4.5 6 7.5 9 4.5" stroke="#8E8C87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><sc-if value="{{ cityOpen }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; top:calc(100% + 12px); right:0; z-index:60; min-width:232px; background:#141417; border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:10px; box-shadow:0 24px 50px rgba(0,0,0,0.55); display:flex; flex-direction:column;"><a href="../Brooklyn%20Bowl%20-%20%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Тюмень</a><a href="../izhevsk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Ижевск</a><a href="../samara/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Самара</a><a href="../msk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Москва</a><a href="../spb/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Санкт-Петербург</a><span style="padding:12px 16px; border-radius:12px; font-size:16px; font-weight:700; color:#E42725;">Сургут</span><a href="../nv/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Нижневартовск</a></div></sc-if></div>
 
     <!-- Меню -->
     <nav data-m="nav" style="display:flex; align-items:center; gap:30px; margin-left:14px;">
@@ -139,7 +146,7 @@
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 4.5 6 7.5 9 4.5" stroke="#8E8C87" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
         <sc-if value="{{ cityOpen }}" hint-placeholder-val="{{ false }}">
-          <div style="position:absolute; top:calc(100% + 14px); left:0; z-index:60; min-width:248px; background:#141417; border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:10px; box-shadow:0 24px 50px rgba(0,0,0,0.55); display:flex; flex-direction:column;"><a href="../index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Тюмень</a><a href="../izhevsk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Ижевск</a><a href="../samara/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Самара</a><a href="../msk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Москва</a><a href="../spb/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Санкт-Петербург</a><span style="padding:12px 16px; border-radius:12px; font-size:16px; font-weight:700; color:#E42725;">Сургут</span><a href="../nv/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Нижневартовск</a></div>
+          <div style="position:absolute; top:calc(100% + 14px); left:0; z-index:60; min-width:248px; background:#141417; border:1px solid rgba(255,255,255,0.1); border-radius:18px; padding:10px; box-shadow:0 24px 50px rgba(0,0,0,0.55); display:flex; flex-direction:column;"><a href="../Brooklyn%20Bowl%20-%20%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Тюмень</a><a href="../izhevsk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Ижевск</a><a href="../samara/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Самара</a><a href="../msk/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Москва</a><a href="../spb/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Санкт-Петербург</a><span style="padding:12px 16px; border-radius:12px; font-size:16px; font-weight:700; color:#E42725;">Сургут</span><a href="../nv/index.html" style="text-decoration:none; padding:12px 16px; border-radius:12px; font-size:16px; font-weight:500; color:#C7C5BE;" style-hover="background:#1C1C1F !important; color:#fff !important;">Нижневартовск</a></div>
         </sc-if>
       </div>
       <a href="tel:+73462744920" style="display:flex; align-items:center; gap:7px; text-decoration:none; color:#fff; font-size:15px; font-weight:600; white-space:nowrap;" style-hover="color:#FF5257 !important;">
@@ -156,20 +163,33 @@
       <img src="../uploads/Vector.svg" alt="Brooklyn Bowl" style="height:22px; width:auto; filter:brightness(0) invert(1);">
       <label for="bbmenu" style="width:42px; height:42px; border-radius:50%; background:#1C1C1F; border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg></label>
     </div>
-    <nav style="display:flex; flex-direction:column; gap:4px; margin-top:18px;">
-      <a href="index.html" style="text-decoration:none; font-size:26px; font-weight:700; letter-spacing:-0.01em; color:#fff; padding:6px 0;">Главная</a>
-      <a href="#" style="text-decoration:none; font-size:26px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">Боулинг</a>
-      <a href="kitchen.html" style="text-decoration:none; font-size:26px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">Кухня</a>
-      <a href="afisha.html" style="text-decoration:none; font-size:26px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">Афиша</a>
-      <a href="about.html" style="text-decoration:none; font-size:26px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">О нас</a>
+    <nav style="display:flex; flex-direction:column; gap:0; margin-top:12px; flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+      <a href="index.html" style="text-decoration:none; font-size:22px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">Главная</a>
+      <a href="bowling.html" style="text-decoration:none; font-size:22px; font-weight:700; letter-spacing:-0.01em; color:#fff; padding:6px 0;">Боулинг</a>
+      <a href="kitchen.html" style="text-decoration:none; font-size:22px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">Кухня</a>
+      <a href="afisha.html" style="text-decoration:none; font-size:22px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:6px 0;">Афиша</a>
+      <div style="margin:16px 0 6px; font-size:11.5px; font-weight:700; letter-spacing:0.08em; color:#5E5C58;">ПРАЗДНИК #ВБРУКЛИНЕ</div>
+      <a href="dr.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Взрослый ДР</a>
+      <a href="dr-kids.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Детский ДР</a>
+      <a href="corporate.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Корпоратив</a>
+      <a href="graduation.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Выпускной</a>
+      <a href="friends.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">С друзьями</a>
+      <a href="family.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Семьёй</a>
+      <a href="lane.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Просто поиграть</a>
+      <div style="margin:16px 0 6px; font-size:11.5px; font-weight:700; letter-spacing:0.08em; color:#5E5C58;">ЕЩЁ</div>
+      <a href="promo.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Акции</a>
+      <a href="loyalty.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Бонусы и приложение</a>
+      <a href="about.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">О нас</a>
+      <a href="contacts.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Контакты</a>
+      <div style="margin:16px 0 6px; font-size:11.5px; font-weight:700; letter-spacing:0.08em; color:#5E5C58;">ЗАЛ В СУРГУТЕ</div>
+      <a href="filial-aura.html" style="text-decoration:none; font-size:17px; font-weight:700; letter-spacing:-0.01em; color:#8E8C87; padding:5px 0;">Аура</a>
     </nav>
-    <div style="flex:1;"></div>
     <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1.5c-2.5 0-4.5 2-4.5 4.5 0 3.2 4.5 8 4.5 8s4.5-4.8 4.5-8c0-2.5-2-4.5-4.5-4.5Z" stroke="#E42725" stroke-width="1.4"></path><circle cx="8" cy="6" r="1.6" stroke="#E42725" stroke-width="1.4"></circle></svg>
       <span style="color:#9C9A95; font-size:15px;">Сургут</span>
     </div>
     <a href="tel:+73462744920" style="text-decoration:none; color:#fff; font-size:20px; font-weight:700; margin-bottom:18px;">+7 3462 74-49-20</a>
-    <button onClick="{{ book }}" style="width:100%; background:#E42725; border:none; cursor:pointer; padding:17px; border-radius:300px; color:#fff; font-size:17px; font-weight:600; font-family:inherit;">Забронировать дорожку</button>
+    <button onClick="{{ book }}" style="width:100%; background:#E42725; border:none; cursor:pointer; padding:17px; border-radius:300px; color:#fff; font-size:17px; font-weight:600; font-family:inherit;">Бронь стола в зоне боулинга</button>
   </div>
   <div data-m="tabbar" style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:80; padding:30px 14px 16px; pointer-events:none; background:linear-gradient(180deg, rgba(11,11,12,0) 0%, rgba(11,11,12,0.82) 50%, #0B0B0C 100%);">
     <div style="display:flex; align-items:center; gap:10px; max-width:460px; margin:0 auto; pointer-events:auto;">
@@ -189,7 +209,7 @@
       
       <h1 style="margin:24px 0 0; font-weight:800; font-size:clamp(38px,5vw,68px); line-height:0.98; letter-spacing:-0.02em; text-transform:uppercase; color:#fff;">Цены на боулинг в Сургуте — <span style="color:#E42725;">Brooklyn Bowl</span></h1>
       <p style="margin:22px auto 0; max-width:640px; font-size:18px; line-height:1.55; color:#9C9A95; font-weight:500;">Живые вечеринки, турниры, детские дни рождения и акции, которых нет у других. Атмосфера драйва, вкусная еда и веселье — всё #вБруклине.</p>
-      <button onClick="{{ book }}" style="margin:32px auto 0; display:inline-flex; align-items:center; background:#E42725; border:none; cursor:pointer; padding:18px 40px; border-radius:300px; color:#fff; font-size:17px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Забронировать дорожку</button>
+      <button onClick="{{ book }}" style="margin:32px auto 0; display:inline-flex; align-items:center; background:#E42725; border:none; cursor:pointer; padding:18px 40px; border-radius:300px; color:#fff; font-size:17px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Бронь стола в зоне боулинга</button>
     </div>
     <div style="border-radius:28px; overflow:hidden; aspect-ratio:21 / 9; background:#141417;">
       <img src="../uploads/Eb7-vk057MU.jpg" alt="Боулинг Brooklyn Bowl" style="width:100%; height:100%; object-fit:cover; display:block;">
@@ -200,7 +220,7 @@
   <section data-screen-label="Играй в боулинг" data-comment-anchor="bowl-play" style="padding:64px 44px 84px; background:#0B0B0C;">
     <div data-m="sec-head" style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:30px; gap:16px; flex-wrap:wrap;">
       <h2 style="margin:0; font-size:clamp(28px,3.4vw,42px); font-weight:800; letter-spacing:-0.01em; text-transform:uppercase; color:#fff;">Играй в боулинг</h2>
-      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:16px 34px; border-radius:300px; color:#fff; font-size:16px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Забронировать дорожку</button>
+      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:16px 34px; border-radius:300px; color:#fff; font-size:16px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Бронь стола в зоне боулинга</button>
     </div>
     <div data-m="h-scroll" style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px;">
       <article style="border-radius:22px; padding:32px 26px; min-height:300px; display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; background:#0F0F0F; border:1px solid rgba(255,255,255,0.06); transition:background-color .2s ease, border-color .2s ease, transform .2s ease;" style-hover="background:#E42725 !important; border-color:#E42725 !important; transform:translateY(-4px) !important;"><p style="margin:0; font-size:18px; line-height:1.5; font-weight:600; color:#fff;">Бесплатный боулинг каждый вторник до 18:00 с депозитом на меню</p></article>
@@ -224,7 +244,7 @@
       <div data-m="price-row" style="display:grid; grid-template-columns:1.1fr 1fr 0.9fr; gap:16px; align-items:center; padding:22px 28px; border-radius:18px; background:#0F0F0F; border:1px solid rgba(255,255,255,0.06);"><div style="font-size:17px; font-weight:700; color:#fff;">Воскресенье</div><div style="text-align:center; font-size:15px; line-height:1.7; color:#C7C5BE;"><div>10:00 – 00:00</div></div><div style="text-align:right; font-size:16px; font-weight:700; line-height:1.7; color:#fff;"><div>2190 ₽/час</div></div></div>
     </div>
     <div style="display:flex; justify-content:center; margin-top:36px;">
-      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:16px 34px; border-radius:300px; color:#fff; font-size:16px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Забронировать дорожку</button>
+      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:16px 34px; border-radius:300px; color:#fff; font-size:16px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Бронь стола в зоне боулинга</button>
     </div>
   </section>
 
@@ -232,7 +252,7 @@
   <section data-screen-label="Бруклин для детей" data-comment-anchor="bowl-kids" style="padding:18px 44px 88px; background:#0B0B0C;">
     <div data-m="sec-head" style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:26px; gap:16px; flex-wrap:wrap;">
       <h2 style="margin:0; font-size:clamp(28px,3.4vw,42px); font-weight:800; letter-spacing:-0.01em; text-transform:uppercase; color:#E42725;">Бруклин для детей</h2>
-      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:16px 34px; border-radius:300px; color:#fff; font-size:16px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Забронировать дорожку</button>
+      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:16px 34px; border-radius:300px; color:#fff; font-size:16px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Бронь стола в зоне боулинга</button>
     </div>
     <div data-m="kitchen-hero" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; align-content:stretch;">
@@ -274,7 +294,41 @@
       <article style="cursor:pointer; border-radius:20px; padding:28px; border:1px solid rgba(255,255,255,0.06); background:#0F0F0F; transition:background-color .2s ease, border-color .2s ease, transform .2s ease;" style-hover="background:#E42725 !important; border-color:#E42725 !important; transform:translateY(-4px) !important;"><div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px;"><h3 style="margin:0; font-size:21px; font-weight:700; color:#fff;">Свидание и события</h3><span style="flex-shrink:0; width:36px; height:36px; border-radius:50%; background:#1C1C1F; border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" stroke="#E42725" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div><p style="margin:12px 0 0; font-size:15px; line-height:1.55; color:#9C9A95; max-width:88%;">Годовщина, встреча выпускников, тимбилдинг — подберём точку и стол.</p></article>
     </div>
     <div style="display:flex; justify-content:center; margin-top:40px;">
-      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:17px 40px; border-radius:300px; color:#fff; font-size:17px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Забронировать дорожку</button>
+      <button onClick="{{ book }}" style="background:#E42725; border:none; cursor:pointer; padding:17px 40px; border-radius:300px; color:#fff; font-size:17px; font-weight:600; font-family:inherit;" style-hover="background:#fff !important; color:#E42725 !important;">Бронь стола в зоне боулинга</button>
+    </div>
+  </section>
+
+  <!-- ============ КАК ИГРАТЬ ============ -->
+  <section data-screen-label="Как играть" data-comment-anchor="how-to-play" style="padding:18px 44px 84px; background:#0B0B0C;">
+    <div style="margin-bottom:26px;">
+      <span style="display:inline-flex; align-items:center; padding:7px 14px; border-radius:300px; background:rgba(228,39,37,0.16); font-size:12.5px; font-weight:700; letter-spacing:0.03em; color:#F26B69;">НОВИЧКАМ</span>
+      <h2 style="margin:0; font-size:clamp(26px,3vw,38px); font-weight:800; letter-spacing:-0.01em; color:#fff; margin-top:16px;">Как играть в боулинг</h2>
+      <p style="margin:10px 0 0; max-width:620px; font-size:16px; color:#9C9A95; font-weight:500;">Правила простые, а первый страйк можно выбить уже в первой игре. Администратор всё покажет на месте.</p>
+    </div>
+    <div data-m="h-scroll" style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:18px;">
+      <article style="border-radius:24px; padding:34px; border:1px solid rgba(255,255,255,0.06); background:#0F0F0F;"><div style="font-size:13px; font-weight:700; color:#E42725; margin-bottom:12px;">01</div><h3 style="margin:0; font-size:21px; font-weight:700; color:#fff;">Выберите шар</h3><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:#9C9A95;">Ориентир — примерно десятая часть вашего веса: 5–7 кг женщинам, 6–8 кг мужчинам, 3–5 кг детям. Пальцы должны входить в отверстия свободно, а большой палец — легко выходить.</p></article>
+      <article style="border-radius:24px; padding:34px; border:1px solid rgba(255,255,255,0.06); background:#0F0F0F;"><div style="font-size:13px; font-weight:700; color:#E42725; margin-bottom:12px;">02</div><h3 style="margin:0; font-size:21px; font-weight:700; color:#fff;">Встаньте и разбегитесь</h3><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:#9C9A95;">Встаньте в 4–5 шагах от линии фола, шар держите на уровне пояса. Классический разбег — четыре шага: на первом выносите шар вперёд, дальше он идёт маятником вниз и назад.</p></article>
+      <article style="border-radius:24px; padding:34px; border:1px solid rgba(255,255,255,0.06); background:#0F0F0F;"><div style="font-size:13px; font-weight:700; color:#E42725; margin-bottom:12px;">03</div><h3 style="margin:0; font-size:21px; font-weight:700; color:#fff;">Отпустите шар</h3><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:#9C9A95;">Шар выпускается у самого пола, за линию фола заступать нельзя. Не бросайте сверху — шар должен выкатиться. Рука после броска продолжает движение вверх, в сторону цели.</p></article>
+      <article style="border-radius:24px; padding:34px; border:1px solid rgba(255,255,255,0.06); background:#0F0F0F;"><div style="font-size:13px; font-weight:700; color:#E42725; margin-bottom:12px;">04</div><h3 style="margin:0; font-size:21px; font-weight:700; color:#fff;">Считайте очки</h3><p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:#9C9A95;">В игре 10 фреймов, в каждом два броска. Экран считает сам: страйк — все 10 кеглей с первого броска, спэр — с двух. За страйк и спэр начисляются бонусы со следующих бросков.</p></article>
+    </div>
+
+    <div style="border-radius:24px; overflow:hidden; background:#E42725; padding:34px;">
+      <h3 style="margin:0 0 6px; font-size:22px; font-weight:800; color:#fff;">Как выбить страйк</h3>
+      <p style="margin:0 0 20px; max-width:620px; font-size:15px; line-height:1.55; color:rgba(255,255,255,0.9);">Страйк почти никогда не выбивают по центру — шар должен войти в «карман» между первой и третьей кеглей (для левшей — между первой и второй).</p>
+      <div data-m="one-col" style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+        <div style="border-radius:16px; background:rgba(11,11,12,0.22); padding:20px;"><h4 style="margin:0 0 8px; font-size:16px; font-weight:700; color:#fff;">Цельтесь в стрелки</h4><p style="margin:0; font-size:14px; line-height:1.5; color:rgba(255,255,255,0.88);">Смотрите не на кегли, а на треугольные метки в двух метрах от линии. Правше нужна вторая стрелка справа от центра.</p></div>
+        <div style="border-radius:16px; background:rgba(11,11,12,0.22); padding:20px;"><h4 style="margin:0 0 8px; font-size:16px; font-weight:700; color:#fff;">Скорость не главное</h4><p style="margin:0; font-size:14px; line-height:1.5; color:rgba(255,255,255,0.88);">Сильный бросок чаще оставляет кегли стоять. Важнее точность и стабильный, одинаковый от броска к броску разбег.</p></div>
+        <div style="border-radius:16px; background:rgba(11,11,12,0.22); padding:20px;"><h4 style="margin:0 0 8px; font-size:16px; font-weight:700; color:#fff;">Попробуйте кручёный</h4><p style="margin:0; font-size:14px; line-height:1.5; color:rgba(255,255,255,0.88);">В момент выпуска слегка проверните кисть внутрь. Шар зайдёт в карман по дуге и собьёт больше кеглей, чем прямой.</p></div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
+      <span style="padding:9px 15px; border-radius:300px; background:#141417; border:1px solid rgba(255,255,255,0.07); font-size:13px; color:#C7C5BE;">Страйк — 10 кеглей одним броском</span>
+      <span style="padding:9px 15px; border-radius:300px; background:#141417; border:1px solid rgba(255,255,255,0.07); font-size:13px; color:#C7C5BE;">Спэр — 10 кеглей за два броска</span>
+      <span style="padding:9px 15px; border-radius:300px; background:#141417; border:1px solid rgba(255,255,255,0.07); font-size:13px; color:#C7C5BE;">Сплит — кегли остались по краям</span>
+      <span style="padding:9px 15px; border-radius:300px; background:#141417; border:1px solid rgba(255,255,255,0.07); font-size:13px; color:#C7C5BE;">Гаттер — шар ушёл в жёлоб</span>
+      <span style="padding:9px 15px; border-radius:300px; background:#141417; border:1px solid rgba(255,255,255,0.07); font-size:13px; color:#C7C5BE;">Фол — заступ за линию</span>
+      <span style="padding:9px 15px; border-radius:300px; background:#141417; border:1px solid rgba(255,255,255,0.07); font-size:13px; color:#C7C5BE;">Максимум за игру — 300 очков</span>
     </div>
   </section>
 
@@ -335,7 +389,7 @@
         </div>
         <div>
           <div style="font-size:13px; font-weight:700; letter-spacing:0.04em; color:#fff; margin-bottom:16px;">В ДРУГИХ ГОРОДАХ</div>
-          <div style="display:flex; flex-direction:column; gap:11px;"><a href="../index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Тюмень</a><a href="../izhevsk/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Ижевск</a><a href="../samara/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Самара</a><a href="../msk/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Москва</a><a href="../spb/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Санкт-Петербург</a><a href="../nv/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Нижневартовск</a></div>
+          <div style="display:flex; flex-direction:column; gap:11px;"><a href="../Brooklyn%20Bowl%20-%20%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Тюмень</a><a href="../izhevsk/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Ижевск</a><a href="../samara/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Самара</a><a href="../msk/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Москва</a><a href="../spb/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Санкт-Петербург</a><a href="../nv/index.html" style="text-decoration:none; font-size:14px; color:#fff;" style-hover="color:rgba(255,255,255,0.72) !important;">Нижневартовск</a></div>
         </div>
         <div>
           <div style="font-size:13px; font-weight:700; letter-spacing:0.04em; color:#fff; margin-bottom:16px;">ДОПОЛНИТЕЛЬНО</div>
@@ -425,10 +479,10 @@ class Component extends DCLogic {
     const djDesc = 'Отдыхаем под музыку. Бронируй столик, танцуй, выбивай страйки и с друзьями круто время проводи. Вход свободный :)';
     const EVENTS = [
       {title:'Бесплатный боулинг — каждый вторник',date:'30.06.2026 · 18:00',venue:'Сити Молл · Аура · Аура',price:'Бесплатно',img:'https://brooklynbowl.bowlsoft.team/images/bowling-lane.jpg',desc:'Каждый вторник катай шары с друзьями 2 часа бесплатно — с депозитом дорожки 2 190 ₽ на кухню и бар. Во всех трёх точках города.'},
-      {title:'Диджей-сеты',date:'19.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'../uploads/afisha-band.png',desc:djDesc},
-      {title:'Диджей-сеты',date:'20.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'../uploads/afisha-bass.png',desc:djDesc},
-      {title:'Диджей-сеты',date:'27.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'../uploads/afisha-acdc.png',desc:djDesc},
-      {title:'Диджей-сеты',date:'28.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'../uploads/afisha-dance.png',desc:djDesc}
+      {title:'Диджей-сеты',date:'19.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'uploads/afisha-band.png',desc:djDesc},
+      {title:'Диджей-сеты',date:'20.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'uploads/afisha-bass.png',desc:djDesc},
+      {title:'Диджей-сеты',date:'27.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'uploads/afisha-acdc.png',desc:djDesc},
+      {title:'Диджей-сеты',date:'28.06.2026 · 21:20',venue:'ТРЦ «Аура»',price:'Вход свободный',img:'uploads/afisha-dance.png',desc:djDesc}
     ];
     const VENUES = [
       { name:'Аура', tag:'Центр города', addr:'Нефтеюганское шоссе, 1', mall:'ТРЦ «Аура», 3 этаж', phone:'+7 3462 74-49-20', tel:'tel:+73462744920', img:'https://brooklynbowl.bowlsoft.team/images/bowling-lane.jpg', route:'https://yandex.ru/maps/?rtext=~57.1196,65.6011&rtt=auto' },
@@ -437,11 +491,11 @@ class Component extends DCLogic {
     ];
     const vsel = (typeof this.state.venue === 'number') ? VENUES[this.state.venue] : null;
     const active = this.state.cat;
-    const FOOD = '../uploads/pasted-1781641661398-0.png';
+    const FOOD = 'uploads/%D0%A2%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%BE%D0%B5%20%D0%B2%20%D0%BF%D0%B5%D1%87%D0%B8%20%D0%B3%D0%BE%D0%B2%D1%8F%D0%B6%D1%8C%D0%B5%20%D1%80%D0%B5%D0%B1%D1%80%D0%BE.jpg';
     const PTS = [
-      { title:'Современные дорожки', tag:'14 дорожек', img:'https://brooklynbowl.bowlsoft.team/images/bowling-lane.jpg', desc:'14 профессиональных дорожек с гладким покрытием и автоматическим подсчётом очков. Бортики поднимаются по запросу — ребёнок попадёт в кегли с первой попытки. Лёгкие шары от 2,5 кг и обувь с 23 размера.', cta:'Забронировать дорожку', act:'book' },
-      { title:'Ресторан и кухня', tag:'150 мест', img:'../uploads/7bZmH1sygk8.jpg', desc:'64 позиции кухни и 80 позиций бара: пицца, бургеры, горячее с гриля, детское меню и авторские коктейли. Зал на 150 мест — от ужина вдвоём до большого корпоратива.', cta:'Смотреть меню', act:'menu' },
-      { title:'Живая музыка', tag:'LIVE', img:'../uploads/mrkypACsj8M.jpg', desc:'Кавер-группы, стендап-вечера, квизы и диджей-сеты — каждую неделю. Иногда живая музыка идёт прямо в стоимость дорожки. Полное расписание — в афише.', cta:'Афиша', act:'events' }
+      { title:'Современные дорожки', tag:'14 дорожек', img:'https://brooklynbowl.bowlsoft.team/images/bowling-lane.jpg', desc:'14 профессиональных дорожек с гладким покрытием и автоматическим подсчётом очков. Бортики поднимаются по запросу — ребёнок попадёт в кегли с первой попытки. Лёгкие шары от 2,5 кг и обувь с 23 размера.', cta:'Бронь стола в зоне боулинга', act:'book' },
+      { title:'Ресторан и кухня', tag:'150 мест', img:'uploads/7bZmH1sygk8.jpg', desc:'64 позиции кухни и 80 позиций бара: пицца, бургеры, горячее с гриля, детское меню и авторские коктейли. Зал на 150 мест — от ужина вдвоём до большого корпоратива.', cta:'Смотреть меню', act:'menu' },
+      { title:'Живая музыка', tag:'LIVE', img:'uploads/mrkypACsj8M.jpg', desc:'Кавер-группы, стендап-вечера, квизы и диджей-сеты — каждую неделю. Иногда живая музыка идёт прямо в стоимость дорожки. Полное расписание — в афише.', cta:'Афиша', act:'events' }
     ];
     const OCT = [
       { name:'Москва', sub:'Перейти на сайт Brooklyn Bowl в Москве и Мытищах', url:'https://msk.brooklynbowl.ru/' },
@@ -536,7 +590,7 @@ class Component extends DCLogic {
       events: EVENTS.map((x, i) => ({ ...x, imgEl: React.createElement('img', { src: x.img, alt: '', style: { position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover' } }), open: () => this.setState({ ev: i }) })),
       closeE: () => this.setState({ ev: null }),
       stopProp: (ev) => ev.stopPropagation(),
-      book: () => window.open('https://b179805.yclients.com', '_blank'),
+      book: () => window.open('https://widget.waitly.ru/ayBdk1LGn2HDcaNAuazgKg?theme=2-firm&utm_source=website&utm_medium=social&utm_campaign=reservation&utm_content=booking&utm_city=surgut&utm_trc=aura', '_blank'),
       getApp: () => window.open('https://redirect.appmetrica.yandex.com/serve/173164915098479741?utm_source=website&utm_medium=footer&utm_city=tyumen&utm_trc=all', '_blank'),
       cityOpen: !!this.state.cityOpen,
       toggleCity: () => this.setState(s => ({ cityOpen: !s.cityOpen })),
@@ -550,7 +604,7 @@ class Component extends DCLogic {
       bookCorp: () => window.open('https://brooklynbowl.bowlsoft.team/corporate.html', '_blank'),
       points: PTS.map((p, i) => ({ ...p, imgEl: React.createElement('img', { src: p.img, alt: p.title, style: { position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover' } }), open: () => this.setState({ point: i }) })),
       pointOpen: this.state.point != null,
-      pd: (() => { const x = (this.state.point != null) ? PTS[this.state.point] : { title:'', tag:'', img:'https://brooklynbowl.bowlsoft.team/images/bowling-lane.jpg', desc:'', cta:'', act:'' }; const fn = x.act === 'menu' ? () => window.open('https://brooklynbowl.bowlsoft.team/menu.html', '_blank') : x.act === 'events' ? () => { const el=document.querySelector('[data-comment-anchor=events]'); this.setState({ point: null }); if (el) setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60); } : () => window.open('https://b179805.yclients.com', '_blank'); return { ...x, imgEl: React.createElement('img', { src: x.img, alt: x.title, style: { position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', borderRadius:'26px 26px 0 0' } }), ctaFn: fn }; })(),
+      pd: (() => { const x = (this.state.point != null) ? PTS[this.state.point] : { title:'', tag:'', img:'https://brooklynbowl.bowlsoft.team/images/bowling-lane.jpg', desc:'', cta:'', act:'' }; const fn = x.act === 'menu' ? () => window.open('https://brooklynbowl.bowlsoft.team/menu.html', '_blank') : x.act === 'events' ? () => { const el=document.querySelector('[data-comment-anchor=events]'); this.setState({ point: null }); if (el) setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60); } : () => window.open('https://widget.waitly.ru/ayBdk1LGn2HDcaNAuazgKg?theme=2-firm&utm_source=website&utm_medium=social&utm_campaign=reservation&utm_content=booking&utm_city=surgut&utm_trc=aura', '_blank'); return { ...x, imgEl: React.createElement('img', { src: x.img, alt: x.title, style: { position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', borderRadius:'26px 26px 0 0' } }), ctaFn: fn }; })(),
       closePoint: () => this.setState({ point: null }),
       openP0: () => this.setState({ point: 0 }),
       openP1: () => this.setState({ point: 1 }),
